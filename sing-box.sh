@@ -3,9 +3,13 @@
 # 当前脚本版本号
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 VERSION='v1.3.31 (2026.11.17)'
 =======
 VERSION='v1.3.31 (2026.11.23)'
+>>>>>>> upstream/main
+=======
+VERSION='v1.3.31 (2026.11.27)'
 >>>>>>> upstream/main
 =======
 VERSION='v1.3.31 (2026.11.27)'
@@ -28,7 +32,11 @@ TLS_SERVER_DEFAULT=addons.mozilla.org
 PROTOCOL_LIST=("XTLS + reality" "hysteria2" "tuic" "ShadowTLS" "shadowsocks" "trojan" "vmess + ws" "vless + ws + tls" "H2 + reality" "gRPC + reality" "AnyTLS" "naive" "Snell v6")
 NODE_TAG=("xtls-reality" "hysteria2" "tuic" "ShadowTLS" "shadowsocks" "trojan" "vmess-ws" "vless-ws-tls" "h2-reality" "grpc-reality" "anytls" "naive" "snell-v6")
 CONSECUTIVE_PORTS=${#PROTOCOL_LIST[@]}
+<<<<<<< HEAD
 CDN_DOMAIN=("skk.moe" "openai.com" "time.is" "nrt.xxxxxxxx.nyc.mn" "nrtcfdns.zone.id" "cloudflare-ip.mofashi.ltd" "img.yust.eu.org" "xin.usfox.qzz.io" "cf.090227.xyz")
+=======
+CDN_DOMAIN=("openai.com" "staticdelivery.nexusmods.com" "www.shopify.com" "cdn.204910.best" "xin.usfox.qzz.io" "saas.sin.fan" "nrt.xxxxxxxx.nyc.mn" "cf.877771.xyz" "nrtcfdns.zone.id" "cloudflare-ip.mofashi.ltd")
+>>>>>>> upstream/main
 SUBSCRIBE_TEMPLATE="https://raw.githubusercontent.com/fscarmen/client_template/main"
 DEFAULT_NEWEST_VERSION='1.15.0-alpha.14'
 IP_API_NODES=('https://ip.cloudflare.now.cc' 'https://ip.cloudflare.nyc.mn')
@@ -82,6 +90,7 @@ C[0]="${E[0]}"
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 E[1]="Fix the firewall allow rules being appended after an existing REJECT/DROP rule on the INPUT chain, which left node and nginx ports unreachable on images such as Oracle OCI and OpenVZ; the rules are now inserted before the first REJECT/DROP rule. ufw / firewalld hosts are not affected, as those place allow rules ahead of any terminal rule by design. 2. Fix occasional empty version detection when checking for sing-box updates, which could abort installation or upgrade; the version is now read from the lightweight releases.atom feed first, with the GitHub API as fallback"
 C[1]="修复入站放行规则被追加到 INPUT 链已有的 REJECT/DROP 规则之后，导致甲骨文 OCI、OpenVZ 等镜像上节点端口与 nginx 端口无法访问的问题；放行规则现改为插入到第一条 REJECT/DROP 规则之前。ufw / firewalld 机器不受影响，这类防火墙本身就把放行规则放在终结规则之前。2. 修复检测 sing-box 更新时偶尔取不到最新版本号、导致安装或升级中断的问题；改为优先从体积很小的 releases.atom 获取，github api 作为兜底"
 =======
@@ -123,6 +132,10 @@ C[1]="动态订阅（安装后功能：需先完成新安装并开启订阅，�
 =======
 E[1]="1. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 2. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 3. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients."
 C[1]="1. [sb -d] 支持为各协议设置独立（非连续）端口，仅在安装后通过 [sb -d] 修改，不影响常规安装流程; 2. 动态订阅：nginx 按请求 Host 实时渲染，直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），WS/CDN/Argo 节点保持原地址不变。可在安装后通过 sb -d 开启，也可在安装时设置 SUBSCRIBE=dynamic 或 --SUBSCRIBE dynamic; 3. VMess 客户端配置增加 TLS 和 SNI，覆盖 Clash、V2rayN、Throne、ShadowRocket 与 sing-box 客户端。"
+>>>>>>> upstream/main
+=======
+E[1]="1. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 2. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 3. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 4. Subscription nodes are sorted by each protocol's real listening port in ascending order, and ports are assigned in the order protocols are selected."
+C[1]="1. [sb -d] 支持为各协议设置独立（非连续）端口，仅在安装后通过 [sb -d] 修改，不影响常规安装流程; 2. 动态订阅：nginx 按请求 Host 实时渲染，直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），WS/CDN/Argo 节点保持原地址不变。可在安装后通过 sb -d 开启，也可在安装时设置 SUBSCRIBE=dynamic 或 --SUBSCRIBE dynamic; 3. VMess 客户端配置增加 TLS 和 SNI，覆盖 Clash、V2rayN、Throne、ShadowRocket 与 sing-box 客户端; 4. 订阅节点按各协议真实监听端口升序排列，端口按选择协议的顺序分配。"
 >>>>>>> upstream/main
 =======
 E[1]="1. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 2. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 3. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 4. Subscription nodes are sorted by each protocol's real listening port in ascending order, and ports are assigned in the order protocols are selected."
@@ -6485,6 +6498,7 @@ export_list() {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   # 动态订阅开启时刷新固定隧道域名与公网地址元数据，确保 Argo 域名变更、
   # Token/YAML 模式差异以及 WAN 地址变化无需反复开关动态订阅。
   if [ "$IS_INSTALL" != 'dynamic_template' ] && dynamic_sub_enabled; then
@@ -6494,6 +6508,8 @@ export_list() {
 =======
 >>>>>>> upstream/main
 =======
+=======
+>>>>>>> upstream/main
   # 节点排序：按协议真实监听端口数值升序，端口并列时保留 NODE_TAG 原次序。
   # 非数值端口保持原样输出，排序键兜底放到末尾，避免比较报错。
   local -a SB_PORT=("$PORT_XTLS_REALITY" "$PORT_HYSTERIA2" "$PORT_TUIC" "$PORT_SHADOWTLS" "$PORT_SHADOWSOCKS" "$PORT_TROJAN" "$PORT_VMESS_WS" "$PORT_VLESS_WS" "$PORT_H2_REALITY" "$PORT_GRPC_REALITY" "$PORT_ANYTLS" "$PORT_NAIVE" "$PORT_SNELL")
@@ -6582,6 +6598,9 @@ export_list() {
     done
   }
 
+<<<<<<< HEAD
+>>>>>>> upstream/main
+=======
 >>>>>>> upstream/main
   # 动态模板模式（IS_INSTALL=dynamic_template）：复用整套渲染逻辑，但把三件套
   # 替换成占位符、输出目录指向只读模板目录，绝不触碰 ${WORK_DIR}/subscribe/* 与 list。
@@ -6804,9 +6823,12 @@ export_list() {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     CLASH2_YAML=$(cat ${SUB_TPL_SRC}/clash2)
 =======
 =======
+=======
+>>>>>>> upstream/main
     # 按真实监听端口同步重排 Clash2 三数组；h2-reality / naive 本就不在 Clash2 中
     local -a CLASH2_NODE_INDEX=(0 1 2 3 4 5 6 7 9 10 12) CLASH2_ORDER=() CLASH2_PORT_SORTED=() CLASH2_PROXY_SORTED=() CLASH2_GROUP_SORTED=()
     local clash2_idx clash2_pos
@@ -6826,6 +6848,9 @@ export_list() {
     CLASH2_PROXY_INSERT=("${CLASH2_PROXY_SORTED[@]}")
     CLASH2_PROXY_GROUPS_INSERT=("${CLASH2_GROUP_SORTED[@]}")
 
+<<<<<<< HEAD
+>>>>>>> upstream/main
+=======
 >>>>>>> upstream/main
     # clash2 模板较大，旧实现按节点反复执行 sed，会对整文件扫描二十多次。
     # 先收集插入项，再用 awk 单次扫描完成所有插入。
@@ -7326,6 +7351,7 @@ $(${WORK_DIR}/qrencode "$QR_SUBSCRIBE_2")
 EOF
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   # 动态订阅开启时，在“模版 1 / 模版 2”下直接按访问方式列出完整动态 URL。
   # 关闭时保持原有单套静态地址输出。
   local AUTO_SUBSCRIBE_1="${SUBSCRIBE_ADDRESS}/${UUID_CONFIRM}/auto"
@@ -7336,6 +7362,11 @@ EOF
     [ -n "$DYNAMIC_AUTO_1" ] && AUTO_SUBSCRIBE_1="$DYNAMIC_AUTO_1"
     [ -n "$DYNAMIC_AUTO_2" ] && AUTO_SUBSCRIBE_2="$DYNAMIC_AUTO_2"
   fi
+=======
+  # list 展示与订阅文件共用同一份排序结果，避免二次切块排序
+  local LIST_V2RAYN="$SB_V2RAYN_SORTED" LIST_SHADOWROCKET="$SB_SHADOWROCKET_SORTED"
+  local LIST_CLASH="$SB_CLASH_SORTED" LIST_THRONE="$SB_THRONE_SORTED"
+>>>>>>> upstream/main
 =======
   # list 展示与订阅文件共用同一份排序结果，避免二次切块排序
   local LIST_V2RAYN="$SB_V2RAYN_SORTED" LIST_SHADOWROCKET="$SB_SHADOWROCKET_SORTED"
