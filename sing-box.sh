@@ -7,6 +7,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 VERSION='v1.3.31 (2026.11.17)'
 =======
 VERSION='v1.3.31 (2026.11.23)'
@@ -22,6 +23,9 @@ VERSION='v1.3.31 (2026.11.30)'
 >>>>>>> upstream/main
 =======
 VERSION='v1.3.31 (2026.11.30)'
+>>>>>>> upstream/main
+=======
+VERSION='v1.3.32 (2026.12.10)'
 >>>>>>> upstream/main
 =======
 VERSION='v1.3.32 (2026.12.10)'
@@ -107,6 +111,7 @@ C[0]="${E[0]}"
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 E[1]="Fix the firewall allow rules being appended after an existing REJECT/DROP rule on the INPUT chain, which left node and nginx ports unreachable on images such as Oracle OCI and OpenVZ; the rules are now inserted before the first REJECT/DROP rule. ufw / firewalld hosts are not affected, as those place allow rules ahead of any terminal rule by design. 2. Fix occasional empty version detection when checking for sing-box updates, which could abort installation or upgrade; the version is now read from the lightweight releases.atom feed first, with the GitHub API as fallback"
 C[1]="修复入站放行规则被追加到 INPUT 链已有的 REJECT/DROP 规则之后，导致甲骨文 OCI、OpenVZ 等镜像上节点端口与 nginx 端口无法访问的问题；放行规则现改为插入到第一条 REJECT/DROP 规则之前。ufw / firewalld 机器不受影响，这类防火墙本身就把放行规则放在终结规则之前。2. 修复检测 sing-box 更新时偶尔取不到最新版本号、导致安装或升级中断的问题；改为优先从体积很小的 releases.atom 获取，github api 作为兜底"
 =======
@@ -156,6 +161,10 @@ C[1]="1. [sb -d] 支持为各协议设置独立（非连续）端口，仅在安
 =======
 E[1]="1. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 2. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 3. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 4. Subscription nodes are sorted by each protocol's real listening port in ascending order, and ports are assigned in the order protocols are selected."
 C[1]="1. [sb -d] 支持为各协议设置独立（非连续）端口，仅在安装后通过 [sb -d] 修改，不影响常规安装流程; 2. 动态订阅：nginx 按请求 Host 实时渲染，直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），WS/CDN/Argo 节点保持原地址不变。可在安装后通过 sb -d 开启，也可在安装时设置 SUBSCRIBE=dynamic 或 --SUBSCRIBE dynamic; 3. VMess 客户端配置增加 TLS 和 SNI，覆盖 Clash、V2rayN、Throne、ShadowRocket 与 sing-box 客户端; 4. 订阅节点按各协议真实监听端口升序排列，端口按选择协议的顺序分配。"
+>>>>>>> upstream/main
+=======
+E[1]="1. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 2. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 3. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 4. Subscription nodes are sorted by each protocol's real listening port in ascending order, and ports are assigned in the order protocols are selected; 5. [sb -d] supports changing the nginx port: the Cloudflare tunnel origin, subscription and WebSocket nodes follow the new port; try / Json tunnels sync the origin and restart argo automatically, token tunnels prompt the Cloudflare dashboard."
+C[1]="1. [sb -d] 支持为各协议设置独立（非连续）端口，仅在安装后通过 [sb -d] 修改，不影响常规安装流程; 2. 动态订阅：nginx 按请求 Host 实时渲染，直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），WS/CDN/Argo 节点保持原地址不变。可在安装后通过 sb -d 开启，也可在安装时设置 SUBSCRIBE=dynamic 或 --SUBSCRIBE dynamic; 3. VMess 客户端配置增加 TLS 和 SNI，覆盖 Clash、V2rayN、Throne、ShadowRocket 与 sing-box 客户端; 4. 订阅节点按各协议真实监听端口升序排列，端口按选择协议的顺序分配; 5. [sb -d] 支持修改 nginx 端口：Cloudflare 隧道回源、订阅与 WebSocket 节点随之更新，临时 / Json 隧道自动同步回源并重启 argo，Token 隧道提示在 Cloudflare 面板修改。"
 >>>>>>> upstream/main
 =======
 E[1]="1. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 2. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 3. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 4. Subscription nodes are sorted by each protocol's real listening port in ascending order, and ports are assigned in the order protocols are selected; 5. [sb -d] supports changing the nginx port: the Cloudflare tunnel origin, subscription and WebSocket nodes follow the new port; try / Json tunnels sync the origin and restart argo automatically, token tunnels prompt the Cloudflare dashboard."
@@ -606,8 +615,11 @@ C[214]="无效的订阅值：\${VALUE}。请使用 true、false 或 dynamic。"
 E[215]="Failed to download subscription templates."
 C[215]="下载订阅模板失败。"
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> upstream/main
 =======
+=======
+>>>>>>> upstream/main
 E[216]="Nginx port (subscription and Cloudflare tunnel origin)  (current: \${VAL_ITEM})"
 C[216]="Nginx 端口（订阅与 Cloudflare 隧道回源）  (当前: \${VAL_ITEM})"
 E[217]="Enter the new nginx port (current: \${PORT_NGINX}, leave blank to keep):"
@@ -622,6 +634,9 @@ E[221]="Nginx failed to reload on the new port; the original nginx port has been
 C[221]="Nginx 在新端口重载失败，已恢复原 Nginx 端口。"
 E[222]="Nginx is not enabled. Enable the subscription or install a WebSocket protocol first."
 C[222]="Nginx 未启用，请先开启订阅或安装 WebSocket 协议。"
+<<<<<<< HEAD
+>>>>>>> upstream/main
+=======
 >>>>>>> upstream/main
 
 # 自定义字体彩色，read 函数
