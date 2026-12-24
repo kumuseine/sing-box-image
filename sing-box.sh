@@ -9,6 +9,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 VERSION='v1.3.31 (2026.11.17)'
 =======
 VERSION='v1.3.31 (2026.11.23)'
@@ -34,6 +35,9 @@ VERSION='v1.3.32 (2026.12.10)'
 =======
 VERSION='v1.3.33 (2026.12.23)'
 >>>>>>> upstream/main
+=======
+VERSION='v1.3.33 (2026.12.23)'
+>>>>>>> upstream/main
 
 # Github 反代加速代理
 GITHUB_PROXY=('https://ghproxy.lvedong.eu.org/' 'https://accel.cloudflare.nyc.mn/')
@@ -53,9 +57,13 @@ PROTOCOL_LIST=("XTLS + reality" "hysteria2" "tuic" "ShadowTLS" "shadowsocks" "tr
 NODE_TAG=("xtls-reality" "hysteria2" "tuic" "ShadowTLS" "shadowsocks" "trojan" "vmess-ws" "vless-ws-tls" "h2-reality" "grpc-reality" "anytls" "naive" "snell-v6")
 CONSECUTIVE_PORTS=${#PROTOCOL_LIST[@]}
 <<<<<<< HEAD
+<<<<<<< HEAD
 CDN_DOMAIN=("skk.moe" "openai.com" "time.is" "nrt.xxxxxxxx.nyc.mn" "nrtcfdns.zone.id" "cloudflare-ip.mofashi.ltd" "img.yust.eu.org" "xin.usfox.qzz.io" "cf.090227.xyz")
 =======
 CDN_DOMAIN=("openai.com" "staticdelivery.nexusmods.com" "www.shopify.com" "cdn.204910.best" "xin.usfox.qzz.io" "saas.sin.fan" "nrt.xxxxxxxx.nyc.mn" "cf.877771.xyz" "nrtcfdns.zone.id" "cloudflare-ip.mofashi.ltd")
+>>>>>>> upstream/main
+=======
+CDN_DOMAIN=("openai.com" "staticdelivery.nexusmods.com" "www.shopify.com" "cdn.204910.best" "xin.usfox.qzz.io" "saas.sin.fan" "nrt.xxxxxxxx.nyc.mn" "cf.877771.xyz" "nrtcfdns.zone.id" "cloudflare-ip.mofashi.ltd" "cfyx.aliyun.20237737.xyz")
 >>>>>>> upstream/main
 SUBSCRIBE_TEMPLATE="https://raw.githubusercontent.com/fscarmen/client_template/main"
 <<<<<<< HEAD
@@ -102,6 +110,7 @@ mkdir -p "$TEMP_DIR"
 
 E[0]="Language:\n 1. English (default) \n 2. 简体中文"
 C[0]="${E[0]}"
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -174,6 +183,10 @@ C[1]="1. [sb -d] 支持为各协议设置独立（非连续）端口，仅在安
 =======
 E[1]="1. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 2. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 3. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 4. Subscription nodes are sorted by each protocol's real listening port in ascending order, and ports are assigned in the order protocols are selected; 5. [sb -d] supports changing the nginx port: the Cloudflare tunnel origin, subscription and WebSocket nodes follow the new port; try / Json tunnels sync the origin and restart argo automatically, token tunnels prompt the Cloudflare dashboard."
 C[1]="1. [sb -d] 支持为各协议设置独立（非连续）端口，仅在安装后通过 [sb -d] 修改，不影响常规安装流程; 2. 动态订阅：nginx 按请求 Host 实时渲染，直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），WS/CDN/Argo 节点保持原地址不变。可在安装后通过 sb -d 开启，也可在安装时设置 SUBSCRIBE=dynamic 或 --SUBSCRIBE dynamic; 3. VMess 客户端配置增加 TLS 和 SNI，覆盖 Clash、V2rayN、Throne、ShadowRocket 与 sing-box 客户端; 4. 订阅节点按各协议真实监听端口升序排列，端口按选择协议的顺序分配; 5. [sb -d] 支持修改 nginx 端口：Cloudflare 隧道回源、订阅与 WebSocket 节点随之更新，临时 / Json 隧道自动同步回源并重启 argo，Token 隧道提示在 Cloudflare 面板修改。"
+>>>>>>> upstream/main
+=======
+E[1]="1. Quick tunnel domain watcher: for ad-hoc (trycloudflare.com) tunnels, the argo daemon now runs a built-in watcher that detects the domain change after a cloudflared restart and refreshes the subscription automatically (sb -n) within 30s, no manual action needed; the watcher lifecycle follows the argo service and is removed when switching to token/Json tunnels; existing installs using a quick tunnel need a reinstall to get this feature; 2. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 3. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 4. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 5. Subscription nodes are sorted by each protocol's real listening port in ascending order, and ports are assigned in the order protocols are selected; 6. [sb -d] supports changing the nginx port: the Cloudflare tunnel origin, subscription and WebSocket nodes follow the new port; try / Json tunnels sync the origin and restart argo automatically, token tunnels prompt the Cloudflare dashboard."
+C[1]="1. 临时隧道域名守护：临时隧道（trycloudflare.com）在 argo 守护内嵌 watch，cloudflared 重启导致域名变化后 30 秒内自动刷新订阅（sb -n），无需手动干预；watch 跟随 argo 服务开停，切换到 Token/Json 隧道后自动移除；旧版本使用临时隧道的用户需重装以获得该功能; 2. [sb -d] 支持为各协议设置独立（非连续）端口，仅在安装后通过 [sb -d] 修改，不影响常规安装流程; 3. 动态订阅：nginx 按请求 Host 实时渲染，直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），WS/CDN/Argo 节点保持原地址不变。可在安装后通过 sb -d 开启，也可在安装时设置 SUBSCRIBE=dynamic 或 --SUBSCRIBE dynamic; 4. VMess 客户端配置增加 TLS 和 SNI，覆盖 Clash、V2rayN、Throne、ShadowRocket 与 sing-box 客户端; 5. 订阅节点按各协议真实监听端口升序排列，端口按选择协议的顺序分配; 6. [sb -d] 支持修改 nginx 端口：Cloudflare 隧道回源、订阅与 WebSocket 节点随之更新，临时 / Json 隧道自动同步回源并重启 argo，Token 隧道提示在 Cloudflare 面板修改。"
 >>>>>>> upstream/main
 =======
 E[1]="1. Quick tunnel domain watcher: for ad-hoc (trycloudflare.com) tunnels, the argo daemon now runs a built-in watcher that detects the domain change after a cloudflared restart and refreshes the subscription automatically (sb -n) within 30s, no manual action needed; the watcher lifecycle follows the argo service and is removed when switching to token/Json tunnels; existing installs using a quick tunnel need a reinstall to get this feature; 2. [sb -d] supports setting an independent (non-consecutive) port for each protocol, only available after installation via [sb -d] so the install flow stays unchanged; 3. Dynamic Subscription: nginx renders the subscription in real time by request Host, so direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel); WS/CDN/Argo nodes stay unchanged. Enable it after install with sb -d, or set SUBSCRIBE=dynamic / --SUBSCRIBE dynamic during installation; 4. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 5. Subscription nodes are sorted by each protocol's real listening port in ascending order, and ports are assigned in the order protocols are selected; 6. [sb -d] supports changing the nginx port: the Cloudflare tunnel origin, subscription and WebSocket nodes follow the new port; try / Json tunnels sync the origin and restart argo automatically, token tunnels prompt the Cloudflare dashboard."
@@ -885,7 +898,7 @@ input_cdn() {
   echo ""
   unset CUSTOM_CDN PARSED_HOST PARSED_PORT
   for c in "${!CDN_DOMAIN[@]}"; do
-    hint " $(( c+1 )). ${CDN_DOMAIN[c]} "
+    hint " $(printf '%2d.' $(( c+1 ))) ${CDN_DOMAIN[c]} "
   done
 
   while true; do
@@ -5441,10 +5454,6 @@ EOF
                 "address": "engage.cloudflareclient.com",
                 "port":2408,
                 "public_key":"bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
-                "allowed_ips": [
-                  "0.0.0.0/0",
-                  "::/0"
-                ],
                 "reserved":[
                     ${WARP_RESERVED[1]},
                     ${WARP_RESERVED[2]},
@@ -6332,9 +6341,14 @@ WantedBy=multi-user.target"
   fi
 }
 
+<<<<<<< HEAD
 # 按隧道类型同步临时隧道域名 watch（幂等）：--url 注入 / 固定隧道移除并清残留；watch 循环写独立脚本
 # ${WORK_DIR}/argo-watch.sh（systemd 不解析 shell 语法）；首轮基准取 list 旧 trycloudflare 域名
 # （取实时值则重启后永不触发刷新），每 30s 按 PID 反查端口取 /quicktunnel 域名比对，变则静默执行刷新
+=======
+# 按隧道类型注入/移除临时隧道域名 watch（--url 注入，固定隧道移除并清残留）；PID 变 = 域名变，
+# 运行期纯本地比对零网络；首轮比对 list 基准防重启后漏刷
+>>>>>>> upstream/main
 argo_watch_sync() {
   [ -s "${ARGO_DAEMON_FILE}" ] || return 0
   local HAS_URL=0
@@ -6351,6 +6365,7 @@ run_watch() {
   while :; do
     sleep 30
     PID=\$(ps -eo pid,args | awk -v d="\$WORK_DIR" '\$0 ~ d"/cloudflared" && \$0 ~ /--url/ {print \$1; exit}')
+<<<<<<< HEAD
     [ -z "\$PID" ] && continue
     ADDR=\$(ss -nltp 2>/dev/null | awk -v p="\$PID" '\$0 ~ "pid="p"," {print \$4; exit}')
     [ -z "\$ADDR" ] && continue
@@ -6364,11 +6379,34 @@ run_watch() {
     elif [ "\$CUR" != "\$PREV" ]; then
       PREV=\$CUR
       \$REFRESH_CMD >/dev/null 2>&1 </dev/null
+=======
+    if [ -z "\$INITED" ]; then
+      # 首轮：比对 list 基准与实时域名，不同则 -n
+      INITED=1; PREV_PID=\$PID
+      if [ -n "\$PID" ]; then
+        ADDR=\$(ss -nltp 2>/dev/null | awk -v p="\$PID" '\$0 ~ "pid="p"," {print \$4; exit}')
+        ADDR=\$(printf '%s' "\$ADDR" | sed 's/^\\*:/127.0.0.1:/; s/^0\\.0\\.0\\.0:/127.0.0.1:/; s/^\\[::\\]:/127.0.0.1:/; s/^\\[::1\\]:/127.0.0.1:/')
+        CUR=\$(wget -T 3 -t 1 -qO- "http://\$ADDR/quicktunnel" 2>/dev/null | awk -F '"' '{print \$4}')
+        LIST_D=\$(grep -o '[a-zA-Z0-9-]*\\.trycloudflare\\.com' \${WORK_DIR}/list 2>/dev/null | head -n 1)
+        [ -n "\$LIST_D" ] && [ -n "\$CUR" ] && [ "\$LIST_D" != "\$CUR" ] && \$REFRESH_CMD >/dev/null 2>&1 </dev/null
+      fi
+    elif [ -n "\$PID" ] && [ "\$PID" != "\$PREV_PID" ]; then
+      # 换 PID：新域名已就绪，刷新一次
+      PREV_PID=\$PID
+      \$REFRESH_CMD >/dev/null 2>&1 </dev/null
+    elif [ -z "\$PID" ] && [ -n "\$PREV_PID" ]; then
+      # 进程死亡：清基准，等新 PID 触发
+      PREV_PID=''
+>>>>>>> upstream/main
     fi
   done
 }
 
+<<<<<<< HEAD
 # systemd 模式后台派生后即退（ExecStartPost 同步语义），随 cgroup 回收；OpenRC 由 start_post 后台化
+=======
+# systemd 后台派生后即退随 cgroup 回收；OpenRC 由 start_post 后台化写 pidfile
+>>>>>>> upstream/main
 case "\$1" in
   systemd ) run_watch >/dev/null 2>&1 </dev/null & ;;
   * ) run_watch ;;
