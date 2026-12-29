@@ -41,6 +41,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 2026.10.13 v1.3.26 1. insert iptables / ip6tables allow rules before the first REJECT/DROP in INPUT instead of appending to the chain tail, which left node and nginx ports unreachable on images such as Oracle OCI and OpenVZ. https://github.com/fscarmen/sing-box/issues/353; 2. read the latest sing-box version from releases.atom (~11 KB) instead of the GitHub releases API (~10 MB), with the API and DEFAULT_NEWEST_VERSION as fallbacks, so an empty version no longer aborts install or upgrade. https://github.com/fscarmen/sing-box/issues/355; 1. iptables / ip6tables 放行规则改为插入 INPUT链第一条 REJECT/DROP 之前，不再追加到链尾，修复甲骨文 OCI、OpenVZ 等镜像上节点端口与 nginx 端口无法访问的问题。https://github.com/fscarmen/sing-box/issues/353; 2. 最新版本号改从 releases.atom 获取（约 11 KB），替代返回约 10 MB 的 github api，api 与 DEFAULT_NEWEST_VERSION 作为兜底，取不到版本号导致安装或升级中断的问题不再发生。 https://github.com/fscarmen/sing-box/issues/355
 =======
 2026.10.13 v1.3.26 1. insert iptables / ip6tables allow rules before the first REJECT/DROP in INPUT instead of appending to the chain tail, which left node and nginx ports unreachable on images such as Oracle OCI and OpenVZ https://github.com/fscarmen/sing-box/issues/353; 2. read the latest sing-box version from releases.atom (~11 KB) instead of the GitHub releases API (~10 MB), with the API and DEFAULT_NEWEST_VERSION as fallbacks, so an empty version no longer aborts install or upgrade https://github.com/fscarmen/sing-box/issues/355; 3. Enable readline line editing for interactive prompts: arrow keys, Home / End, Ctrl+A, Ctrl+E, Ctrl+K, Ctrl+U, Ctrl+W, Ctrl+Y and Ctrl+L now work during install and [sb -d]; non-interactive input (pipe / script) keeps the original read semantics https://github.com/fscarmen/sing-box/pull/357#issuecomment-6137941771; 4. Make the uninstall path fully offline: sb -u no longer runs CDN detection and no longer pre-downloads subscription templates, binaries or cloudflared, so it completes immediately on hosts that cannot reach GitHub https://github.com/fscarmen/sing-box/issues/358; 1. iptables / ip6tables 放行规则改为插入 INPUT链第一条 REJECT/DROP 之前，不再追加到链尾，修复甲骨文 OCI、OpenVZ 等镜像上节点端口与 nginx 端口无法访问的问题 https://github.com/fscarmen/sing-box/issues/353; 2. 最新版本号改从 releases.atom 获取（约 11 KB），替代返回约 10 MB 的 github api，api 与 DEFAULT_NEWEST_VERSION 作为兜底，取不到版本号导致安装或升级中断的问题不再发生 https://github.com/fscarmen/sing-box/issues/355; 3.交互输入启用 readline 行编辑：安装与 [sb -d] 提示中支持方向键、Home / End、Ctrl+A、Ctrl+E、Ctrl+K、Ctrl+U、Ctrl+W、Ctrl+Y、Ctrl+L；管道 / 脚本等非交互输入保持原 read 语义 https://github.com/fscarmen/sing-box/pull/357#issuecomment-6137941771；4. 卸载流程完全离线化：sb -u 不再执行 CDN 探测，也不再预下载订阅模板、二进制与 cloudflared，GitHub 不可达时也能立即完成卸载 https://github.com/fscarmen/sing-box/issues/358
@@ -55,6 +56,11 @@
 =======
 =======
 2026.11.17 v1.3.31 Add dynamic subscription (render subscription by request Host): a post-install feature, available via `sb -d` only after a fresh install with subscription enabled. Direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel), supporting multi-IP servers and IPv6 address pools; 新增动态订阅（按请求 Host 实时渲染）：安装后功能，需先完成新安装并开启订阅，再通过 `sb -d` 添加；直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），适配多 IP 机器与 IPv6 地址池
+=======
+2026.12.29 v1.3.35 [sb -d] supports choosing Naive node output when naive is installed: http2 + quic (default) / http2 only / quic only; all client subscriptions follow the choice and only subscriptions are refreshed, while fresh installs and [sb -r] adding naive default to both; [sb -d] 在已安装 naive 时支持选择 Naive 节点输出：http2 + quic（默认）/ 仅 http2 / 仅 quic，所有客户端订阅按该选择输出且仅刷新订阅，新安装与 [sb -r] 新增 naive 默认两者都输出
+
+2026.12.25 v1.3.34 Mihomo Naive output: add Naive HTTPS/QUIC nodes to Clash Mihomo and Clash2 subscriptions based on mihomo docs; Docker adds NAIVE protocol support and synchronized client output; Docker generates the 200-day self-signed cert_200 and the renewal watcher only when NAIVE=true, renewing within the last 24 hours before expiry (reusing the original private key) and rebuilding list/subscriptions offline from cached templates; Add quic: true / quic-congestion-control: bbr to the Naive quic node for Concord core compatibility; Docker adds NAIVE protocol support and synchronized client output; Naive 输出：按 mihomo 文档在 Clash Mihomo 与 Clash2 订阅中新增 Naive HTTPS/QUIC 节点；Docker 新增 NAIVE 协议支持与客户端输出同步；Docker 仅在 NAIVE=true 时生成 200 天自签证书 cert_200 与巡检服务，到期前最后 24 小时（尚未过期）复用原私钥续签，并基于本地模板缓存离线重建 list 与各订阅；Naive quic 节点加入 quic: true 与 quic-congestion-control: bbr，以同时支持 Concord 内核；Docker 新增 NAIVE 协议支持与客户端输出同步
+>>>>>>> upstream/main
 
 >>>>>>> upstream/main
 =======
@@ -285,6 +291,7 @@
 * 节点信息输出到 V2rayN / Mihomo / 小火箭 / Throne / Sing-box (SFI, SFA, SFM) / Concord，自动适配客户端，一个订阅 url 走天下；另有**动态订阅**——按请求 Host 实时渲染，直连节点 server 跟随访问地址（IPv4 / IPv6 / 域名 / 固定隧道），一份订阅适配多 IP 与 IPv6 地址池，WS / CDN / Argo 节点不变，独立开关、关闭后普通订阅照常可用
 * 自定义端口，适合有限开放端口的 nat 小鸡
 * 安装后通过 sb -d 可修改监听端口：修改开始端口（各协议按顺序占用）或为各协议设置独立（非连续）端口，端口变更自动同步 nginx 反代并热加载
+* 安装后通过 sb -d 可选择 Naive 节点输出（http2 + quic / 仅 http2 / 仅 quic），所有客户端订阅同步跟随，仅刷新订阅不改服务
 * 服务器地址支持填写 IP 或域名，NAT VPS 公网 IP 每日变化时可直接使用 DDNS 域名，新安装与 sb -d 修改均可
 * 内置 warp 链式代理解锁 chatGPT
 * 智能判断操作系统: Ubuntu 、Debian 、CentOS 、Alpine 、Armbian 和 Arch Linux,请务必选择 LTS 系统
