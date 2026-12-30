@@ -42,6 +42,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 2026.10.13 v1.3.26 1. insert iptables / ip6tables allow rules before the first REJECT/DROP in INPUT instead of appending to the chain tail, which left node and nginx ports unreachable on images such as Oracle OCI and OpenVZ. https://github.com/fscarmen/sing-box/issues/353; 2. read the latest sing-box version from releases.atom (~11 KB) instead of the GitHub releases API (~10 MB), with the API and DEFAULT_NEWEST_VERSION as fallbacks, so an empty version no longer aborts install or upgrade. https://github.com/fscarmen/sing-box/issues/355; 1. iptables / ip6tables 放行规则改为插入 INPUT链第一条 REJECT/DROP 之前，不再追加到链尾，修复甲骨文 OCI、OpenVZ 等镜像上节点端口与 nginx 端口无法访问的问题。https://github.com/fscarmen/sing-box/issues/353; 2. 最新版本号改从 releases.atom 获取（约 11 KB），替代返回约 10 MB 的 github api，api 与 DEFAULT_NEWEST_VERSION 作为兜底，取不到版本号导致安装或升级中断的问题不再发生。 https://github.com/fscarmen/sing-box/issues/355
 =======
 2026.10.13 v1.3.26 1. insert iptables / ip6tables allow rules before the first REJECT/DROP in INPUT instead of appending to the chain tail, which left node and nginx ports unreachable on images such as Oracle OCI and OpenVZ https://github.com/fscarmen/sing-box/issues/353; 2. read the latest sing-box version from releases.atom (~11 KB) instead of the GitHub releases API (~10 MB), with the API and DEFAULT_NEWEST_VERSION as fallbacks, so an empty version no longer aborts install or upgrade https://github.com/fscarmen/sing-box/issues/355; 3. Enable readline line editing for interactive prompts: arrow keys, Home / End, Ctrl+A, Ctrl+E, Ctrl+K, Ctrl+U, Ctrl+W, Ctrl+Y and Ctrl+L now work during install and [sb -d]; non-interactive input (pipe / script) keeps the original read semantics https://github.com/fscarmen/sing-box/pull/357#issuecomment-6137941771; 4. Make the uninstall path fully offline: sb -u no longer runs CDN detection and no longer pre-downloads subscription templates, binaries or cloudflared, so it completes immediately on hosts that cannot reach GitHub https://github.com/fscarmen/sing-box/issues/358; 1. iptables / ip6tables 放行规则改为插入 INPUT链第一条 REJECT/DROP 之前，不再追加到链尾，修复甲骨文 OCI、OpenVZ 等镜像上节点端口与 nginx 端口无法访问的问题 https://github.com/fscarmen/sing-box/issues/353; 2. 最新版本号改从 releases.atom 获取（约 11 KB），替代返回约 10 MB 的 github api，api 与 DEFAULT_NEWEST_VERSION 作为兜底，取不到版本号导致安装或升级中断的问题不再发生 https://github.com/fscarmen/sing-box/issues/355; 3.交互输入启用 readline 行编辑：安装与 [sb -d] 提示中支持方向键、Home / End、Ctrl+A、Ctrl+E、Ctrl+K、Ctrl+U、Ctrl+W、Ctrl+Y、Ctrl+L；管道 / 脚本等非交互输入保持原 read 语义 https://github.com/fscarmen/sing-box/pull/357#issuecomment-6137941771；4. 卸载流程完全离线化：sb -u 不再执行 CDN 探测，也不再预下载订阅模板、二进制与 cloudflared，GitHub 不可达时也能立即完成卸载 https://github.com/fscarmen/sing-box/issues/358
@@ -57,6 +58,10 @@
 =======
 2026.11.17 v1.3.31 Add dynamic subscription (render subscription by request Host): a post-install feature, available via `sb -d` only after a fresh install with subscription enabled. Direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel), supporting multi-IP servers and IPv6 address pools; 新增动态订阅（按请求 Host 实时渲染）：安装后功能，需先完成新安装并开启订阅，再通过 `sb -d` 添加；直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），适配多 IP 机器与 IPv6 地址池
 =======
+=======
+2026.12.30 v1.3.36 Concord subscription: sing-box.sh provides concord (proxy-providers -> /proxies-concord) and concord2 (inline nodes), docker_init.sh provides concord; naive nodes: mihomo uses protocol + ca, concord uses quic + quic-congestion-control + fingerprint; concord subscriptions use type: smart; nginx routes UA containing concord / FlClash to /concord before the clash rule; 新增 Concord 订阅：sing-box.sh 提供 concord（proxy-providers 指向 /proxies-concord）与 concord2（节点内联），docker_init.sh 提供 concord；naive 节点：mihomo 用 protocol + ca，concord 用 quic + quic-congestion-control + fingerprint；concord 订阅使用 type: smart；nginx 的 UA 分流把含 concord / FlClash 的请求指向 /concord，规则排在 clash 之前
+
+>>>>>>> upstream/main
 2026.12.29 v1.3.35 [sb -d] supports choosing Naive node output when naive is installed: http2 + quic (default) / http2 only / quic only; all client subscriptions follow the choice and only subscriptions are refreshed, while fresh installs and [sb -r] adding naive default to both; [sb -d] 在已安装 naive 时支持选择 Naive 节点输出：http2 + quic（默认）/ 仅 http2 / 仅 quic，所有客户端订阅按该选择输出且仅刷新订阅，新安装与 [sb -r] 新增 naive 默认两者都输出
 
 2026.12.25 v1.3.34 Mihomo Naive output: add Naive HTTPS/QUIC nodes to Clash Mihomo and Clash2 subscriptions based on mihomo docs; Docker adds NAIVE protocol support and synchronized client output; Docker generates the 200-day self-signed cert_200 and the renewal watcher only when NAIVE=true, renewing within the last 24 hours before expiry (reusing the original private key) and rebuilding list/subscriptions offline from cached templates; Add quic: true / quic-congestion-control: bbr to the Naive quic node for Concord core compatibility; Docker adds NAIVE protocol support and synchronized client output; Naive 输出：按 mihomo 文档在 Clash Mihomo 与 Clash2 订阅中新增 Naive HTTPS/QUIC 节点；Docker 新增 NAIVE 协议支持与客户端输出同步；Docker 仅在 NAIVE=true 时生成 200 天自签证书 cert_200 与巡检服务，到期前最后 24 小时（尚未过期）复用原私钥续签，并基于本地模板缓存离线重建 list 与各订阅；Naive quic 节点加入 quic: true 与 quic-congestion-control: bbr，以同时支持 Concord 内核；Docker 新增 NAIVE 协议支持与客户端输出同步
@@ -79,6 +84,7 @@
 >>>>>>> upstream/main
 2026.12.23 v1.3.33 Quick tunnel domain watcher: for ad-hoc (trycloudflare.com) tunnels, the argo daemon now runs a built-in watcher that detects the domain change after a cloudflared restart and refreshes the subscription automatically (sb -n) within 30s, no manual action needed; the watcher lifecycle follows the argo service and is removed when switching to token/Json tunnels; existing installs using a quick tunnel need a reinstall to get this feature; 临时隧道域名守护：临时隧道（trycloudflare.com）在 argo 守护内嵌 watch，cloudflared 重启导致域名变化后 30 秒内自动刷新订阅（sb -n），无需手动干预；watch 跟随 argo 服务开停，切换到 Token/Json 隧道后自动移除；旧版本使用临时隧道的用户需重装以获得该功能
 
+<<<<<<< HEAD
 >>>>>>> upstream/main
 =======
 2026.12.23 v1.3.33 Quick tunnel domain watcher: for ad-hoc (trycloudflare.com) tunnels, the argo daemon now runs a built-in watcher that detects the domain change after a cloudflared restart and refreshes the subscription automatically (sb -n) within 30s, no manual action needed; the watcher lifecycle follows the argo service and is removed when switching to token/Json tunnels; existing installs using a quick tunnel need a reinstall to get this feature; 临时隧道域名守护：临时隧道（trycloudflare.com）在 argo 守护内嵌 watch，cloudflared 重启导致域名变化后 30 秒内自动刷新订阅（sb -n），无需手动干预；watch 跟随 argo 服务开停，切换到 Token/Json 隧道后自动移除；旧版本使用临时隧道的用户需重装以获得该功能
@@ -129,10 +135,14 @@
 >>>>>>> upstream/main
 =======
 >>>>>>> upstream/main
+=======
+>>>>>>> upstream/main
 <details>
     <summary>历史更新 history（点击即可展开或收起）</summary>
 <br>
 
+>2026.12.10 v1.3.32 Support changing the nginx port in `sb -d`: the Cloudflare tunnel origin, subscription and WebSocket nodes follow the new port; try / Json tunnels sync the origin and restart argo automatically, token tunnels prompt the Cloudflare dashboard; 支持 -d 修改 nginx 端口：Cloudflare 隧道回源、订阅与 WebSocket 节点随之更新，临时 / Json 隧道自动同步回源并重启 argo，Token 隧道提示在 Cloudflare 面板修改
+>
 >2026.11.17 v1.3.31 1. Add dynamic subscription (render subscription by request Host): a post-install feature, available via `sb -d` only after a fresh install with subscription enabled. Direct node servers follow the access address (IPv4/IPv6/Domain/Tunnel), supporting multi-IP servers and IPv6 address pools; 2. Add the `--SUBSCRIBE` installation argument (`true`=enable subscriptions (default), `false`=disable subscriptions, `dynamic`=enable subscriptions and enable dynamic subscription immediately after installation); the `SUBSCRIBE` setting in the `-f` configuration file works the same way; 3. Add TLS and SNI to VMess client configurations for Clash, V2rayN, Throne, ShadowRocket and sing-box clients; 新增动态订阅（按请求 Host 实时渲染）：安装后功能，需先完成新安装并开启订阅，再通过 `sb -d` 添加；直连节点 server 跟随访问地址（IPv4/IPv6/域名/固定隧道），适配多 IP 机器与 IPv6 地址池; 2. 新增 `--SUBSCRIBE` 安装传参（三值：`true`=开启订阅（默认）、`false`=关闭、`dynamic`=开启订阅并安装后立即开启动态订阅），`-f` 配置文件中 `SUBSCRIBE` 同效; 3. VMess 客户端配置增加 TLS 和 SNI，覆盖 Clash、V2rayN、Throne、ShadowRocket 与 sing-box 客户端
 >
 >2026.11.07 v1.3.30 Add Snell v6 inbound with V2rayN, Throne, Clash Verge, Shadowrocket and sing-box client configuration output; 新增 Snell v6 入站，并输出 V2rayN、Throne、Clash Verge、Shadowrocket 和 sing-box 客户端配置
@@ -800,6 +810,9 @@ services:
 |   |-- proxies                              # Clash proxy provider 订阅文件
 |   |-- clash                                # Clash 订阅文件1
 |   |-- clash2                               # Clash 订阅文件2
+|   |-- concord                              # Concord 订阅文件1
+|   |-- concord2                             # Concord 订阅文件2
+|   |-- proxies-concord                      # Concord proxy provider 订阅文件
 |   |-- sing-box-pc                          # SFM 订阅文件1
 |   |-- sing-box-phone                       # SFI / SFA 订阅文件1
 |   |-- sing-box2                            # SFI / SFA / SFM 订阅文件2
@@ -815,6 +828,9 @@ services:
 |           |-- proxies                      # Clash proxy provider 节点模板
 |           |-- clash                        # Clash 完整配置模板
 |           |-- clash2                       # Clash 内联节点模板
+|           |-- concord                      # Concord 完整配置模板
+|           |-- concord2                     # Concord 内联节点模板
+|           |-- proxies-concord              # Concord proxy provider 节点模板
 |           |-- shadowrocket                 # ShadowRocket 订阅模板
 |           |-- v2rayn                        # V2rayN 订阅模板
 |           |-- throne                       # Throne 订阅模板
